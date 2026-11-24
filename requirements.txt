@@ -1,0 +1,15 @@
+# Hitungan (boleh dipakai di implementasi from scratch)
+numpy>=1.26
+scipy>=1.11
+
+# Data handling, EDA, visualisasi
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+
+# Pembanding (TIDAK boleh dipakai di dalam src/models/*_scratch)
+scikit-learn>=1.4
+
+# Notebook & testing
+jupyter>=1.0
+pytest>=8.0
