@@ -1,4 +1,4 @@
-# IF3070_GXX_NamaKelompok
+# IF3070_G24_aliborme
 
 Tugas Besar 2 IF3070 Dasar Inteligensi Artifisial 2026/2027: Supervised Learning.
 
