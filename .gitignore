@@ -1,0 +1,23 @@
+# Data Kaggle jangan di-commit (download sendiri, taruh di data/)
+data/*
+!data/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model hasil eksperimen sementara (yang final taruh di output/models/)
+*.tmp.pkl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
