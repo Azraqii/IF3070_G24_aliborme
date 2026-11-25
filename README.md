@@ -1,4 +1,4 @@
-# IF3070_GXX_NamaKelompok
+# IF3070_G24_aliborme
 
 Tugas Besar 2 IF3070 Dasar Inteligensi Artifisial 2026/2027: Supervised Learning.
 
@@ -35,7 +35,7 @@ tests/                      # sanity test harness
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pytest -q                        # harus 20 passed
+python -m pytest -q                      # harus 20 passed
 ```
 
 ## Kontrak model (wajib untuk semua implementasi from scratch)
