@@ -32,11 +32,11 @@ REG_TRAIN = REG_DIR / "train.csv"
 REG_TEST = REG_DIR / "test.csv"
 REG_SAMPLE_SUB = REG_DIR / "sample_submission.csv"
 
-# Diisi setelah D-01 (EDA) ngecek halaman Kaggle.
-CLF_TARGET: str | None = None
-CLF_ID: str | None = None
-REG_TARGET: str | None = None
-REG_ID: str | None = None
+# Nama kolom hasil D-01 (EDA). Format submission Kaggle: id,target.
+CLF_TARGET: str = "target"
+CLF_ID: str = "id"
+REG_TARGET: str = "target"
+REG_ID: str = "id"
 
 
 def set_seed(seed: int = SEED) -> None:

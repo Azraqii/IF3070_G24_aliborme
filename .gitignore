@@ -21,3 +21,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local notebook template (jangan di-commit)
+template.ipynb
