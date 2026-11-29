@@ -4,12 +4,16 @@ PIC: Orang 5 (G-01 core GD, G-02 L2 & L1, G-03 normal equation,
 G-04 save/load + banding sklearn + plot).
 
 Referensi:
+- Tim Pengajar IF3070, Linear Regression & Logistic Regression (Materi 11),
+  IF3070 Dasar Inteligensi Artifisial, ITB, 2026.
+  Dipake utk: hipotesis linear h(x) = theta^T x, cost function, solusi
+  analitik (normal equation), gradient descent, sm metrik MAE/MSE/R^2
 - A. Ng dan T. Ma, CS229 Lecture Notes, Stanford University, 2023, Bab 1.
   Dipake utk: rumus loss (MSE), gradien, dan update bobot di batch
   gradient descent (fit), sm rumus normal equation utk pembanding
-- N. U. Maulidevi, Introduction to Learning and Supervised Learning,
-  IF3170 Inteligensi Artifisial, 2026.
-  Dipake utk: konsep supervised learning dan regresi
+- N. U. Maulidevi, Introduction to Data Science (Materi 08),
+  IF3070 Dasar Inteligensi Artifisial, ITB, 2026.
+  Dipake utk: konsep task regresi (label berupa variabel kontinu)
 - T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical
   Learning, edisi 2, Springer, 2009, Bab 3.4.
   Dipake utk: konsep regularisasi Ridge (L2) dan Lasso (L1)
