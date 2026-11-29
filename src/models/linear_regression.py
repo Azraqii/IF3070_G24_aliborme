@@ -10,6 +10,9 @@ Referensi:
 - N. U. Maulidevi, Introduction to Learning and Supervised Learning,
   IF3170 Inteligensi Artifisial, 2026.
   Dipake utk: konsep supervised learning dan regresi
+- T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical
+  Learning, edisi 2, Springer, 2009, Bab 3.4.
+  Dipake utk: konsep regularisasi Ridge (L2) dan Lasso (L1)
 """
 from __future__ import annotations
 
@@ -43,6 +46,9 @@ class LinearRegressionScratch(BaseRegressor):
         X = to_numpy(X).astype(float)
         y = to_numpy(y).astype(float)
         n_samples, n_features = X.shape
+
+        if self.solver == "normal":
+            return self._fit_normal_equation(X, y)
 
         #mulainya dr bobot 0 semua
         self.coef_ = np.zeros(n_features)
@@ -80,6 +86,27 @@ class LinearRegressionScratch(BaseRegressor):
             if i > 0 and abs(self.loss_history_[-2] - loss) < self.tol:
                 break
 
+        return self
+
+    def _fit_normal_equation(self, X, y) -> "LinearRegressionScratch":
+        #normal equation cm utk pembanding versi tanpa regularisasi
+        if self.penalty is not None:
+            raise ValueError("solver='normal' cm bisa dipake kalo penalty=None")
+
+        #tambahin column isi 1 didepan, biar bias ikut keitung sbg theta[0]
+        X_b = np.column_stack([np.ones(len(X)), X])
+
+        #rumus aslinya: theta = (X^T X)^-1 X^T y
+        #tp X^T X di data ini gak bisa diinvers (ada kolom yg infonya double),
+        #jd pake pinv(X_b) @ y (pseudo-inverse), hasilnya sama tp lebi stabil
+        theta = np.linalg.pinv(X_b) @ y
+
+        self.intercept_ = theta[0]
+        self.coef_ = theta[1:]
+
+        #gaada iterasi, jd loss cm disimpen sekali (hasil akhir)
+        error = X @ self.coef_ + self.intercept_ - y
+        self.loss_history_ = [np.mean(error ** 2) / 2]
         return self
 
     def predict(self, X) -> np.ndarray:
