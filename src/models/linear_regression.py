@@ -31,7 +31,7 @@ class LinearRegressionScratch(BaseRegressor):
         max_iter: int = 1000,
         tol: float = 1e-6,
         batch_size: int | None = None,  # None = batch GD
-        random_state: int | None = None,
+        random_state: int | None = None,  #ga dipake, batch GD gaada unsur acaknya
     ):
         self.penalty = penalty
         self.alpha = alpha
@@ -46,6 +46,15 @@ class LinearRegressionScratch(BaseRegressor):
         X = to_numpy(X).astype(float)
         y = to_numpy(y).astype(float)
         n_samples, n_features = X.shape
+
+        #check parameter dulu, biar typo (kyk penalty="L2") gak dianggep gaada regularisasi
+        if self.penalty not in (None, "l1", "l2"):
+            raise ValueError("penalty hrs None, 'l1', atau 'l2'")
+        if self.solver not in ("gd", "normal"):
+            raise ValueError("solver hrs 'gd' atau 'normal'")
+        #yg dibuat cm batch GD (semua data dipake tiap iterasi), minibatch blm ada
+        if self.batch_size is not None:
+            raise ValueError("batch_size blm didukung, pake batch_size=None (batch GD)")
 
         if self.solver == "normal":
             return self._fit_normal_equation(X, y)
