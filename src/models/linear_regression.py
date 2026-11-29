@@ -1,20 +1,21 @@
 """Linear Regression from scratch (task regresi rating pemain).
 
 PIC: Orang 5 (G-01 core GD, G-02 L2 & L1, G-03 normal equation,
-G-04 save/load + banding sklearn + plot, bonus optimizer).
+G-04 save/load + banding sklearn + plot).
 
-Syarat spek (Cakupan poin 5):
-- training pakai gradient descent (batch atau mini-batch)
-- normal equation boleh sebagai pembanding
-- regularisasi L2 dan L1, bias/intercept TIDAK ikut diregularisasi
-- fitur numerik distandarisasi sebelum training
-- banding dengan LinearRegression, Ridge, Lasso: MAE, RMSE, R^2 + plot
+Referensi:
+- A. Ng dan T. Ma, CS229 Lecture Notes, Stanford University, 2023, Bab 1.
+  Dipake utk: rumus loss (MSE), gradien, dan update bobot di batch
+  gradient descent (fit), sm rumus normal equation utk pembanding
+- N. U. Maulidevi, Introduction to Learning and Supervised Learning,
+  IF3170 Inteligensi Artifisial, 2026.
+  Dipake utk: konsep supervised learning dan regresi
 """
 from __future__ import annotations
 
 import numpy as np
 
-from src.models.base import BaseRegressor
+from src.models.base import BaseRegressor, to_numpy
 
 
 class LinearRegressionScratch(BaseRegressor):
@@ -39,9 +40,39 @@ class LinearRegressionScratch(BaseRegressor):
         self.random_state = random_state
 
     def fit(self, X, y) -> "LinearRegressionScratch":
-        # TODO(Orang 5): set self.coef_, self.intercept_, self.loss_history_
-        raise NotImplementedError
+        X = to_numpy(X).astype(float)
+        y = to_numpy(y).astype(float)
+        n_samples, n_features = X.shape
+
+        #mulainya dr bobot 0 semua
+        self.coef_ = np.zeros(n_features)
+        self.intercept_ = 0.0
+        self.loss_history_ = []
+
+        for i in range(self.max_iter):
+            #1. tebak y pake bobot yg sekarang
+            y_pred = X @ self.coef_ + self.intercept_
+            error = y_pred - y
+
+            #2. hitung lossnya (MSE bagi 2), simpen utk plot
+            loss = np.mean(error ** 2) / 2
+            self.loss_history_.append(loss)
+
+            #3. hitung gradiennya (turunan loss terhadap w & b)
+            grad_w = (X.T @ error) / n_samples
+            grad_b = np.mean(error)
+
+            #4. update bobot: geser ke arah yg bikin lossnya turun
+            self.coef_ = self.coef_ - self.learning_rate * grad_w
+            self.intercept_ = self.intercept_ - self.learning_rate * grad_b
+
+            #5. stop kalo loss uda hampir gak berubah
+            if i > 0 and abs(self.loss_history_[-2] - loss) < self.tol:
+                break
+
+        return self
 
     def predict(self, X) -> np.ndarray:
         self._check_is_fitted()
-        raise NotImplementedError
+        X = to_numpy(X).astype(float)
+        return X @ self.coef_ + self.intercept_
