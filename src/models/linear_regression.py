@@ -56,11 +56,21 @@ class LinearRegressionScratch(BaseRegressor):
 
             #2. hitung lossnya (MSE bagi 2), simpen utk plot
             loss = np.mean(error ** 2) / 2
+            if self.penalty == "l2":
+                loss = loss + (self.alpha / 2) * np.sum(self.coef_ ** 2)
+            elif self.penalty == "l1":
+                loss = loss + self.alpha * np.sum(np.abs(self.coef_))
             self.loss_history_.append(loss)
 
             #3. hitung gradiennya (turunan loss terhadap w & b)
             grad_w = (X.T @ error) / n_samples
             grad_b = np.mean(error)
+
+            #regularisasi cm ditambahin ke gradien w, bias ga ikut
+            if self.penalty == "l2":
+                grad_w = grad_w + self.alpha * self.coef_
+            elif self.penalty == "l1":
+                grad_w = grad_w + self.alpha * np.sign(self.coef_)
 
             #4. update bobot: geser ke arah yg bikin lossnya turun
             self.coef_ = self.coef_ - self.learning_rate * grad_w
