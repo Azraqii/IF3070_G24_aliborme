@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from threadpoolctl import threadpool_limits
 
 from src.config import SEED
@@ -179,7 +180,7 @@ def run_logreg_search(X, y, seed=SEED, min_gain=0.0001, budget=20):
     return baseline, winner, table, pd.DataFrame(log), histories
 
 
-class LogRegInteractions:
+class LogRegInteractions(BaseEstimator, TransformerMixin):
     """Produk fitur standar, dengan skala produk dipelajari dari training fold."""
 
     def __init__(self, mode):
@@ -237,7 +238,7 @@ def run_logreg_fine_tuning(X, y, cache_path, baseline_roc_auc, seed=SEED):
         key = f"{penalty}/{C}/{l1_ratio}/{winsorize}"
         if interactions != "none":
             interaction_code = Path(__file__).read_text(encoding="utf8").split(
-                "class LogRegInteractions:", 1
+                "class LogRegInteractions(", 1
             )[1].split("def run_logreg_fine_tuning", 1)[0]
             key += f"/{interactions}/{sha256(interaction_code.encode()).hexdigest()[:12]}"
         if key not in cache:
