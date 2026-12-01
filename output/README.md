@@ -33,7 +33,8 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/klasifikasi_dtl_c45_top3.png`, `figures/klasifikasi_dtl_c45_top5.png` | gambar percabangan tree (top-3 dan top-5) |
 | `figures/klasifikasi_dtl_vs_sklearn.png` | perbandingan C4.5 scratch vs sklearn |
 | `models/dtl_c45.pkl` | model C4.5 |
-| `submissions/submission_klasifikasi_c45.csv` | submission Kaggle klasifikasi |
+| `submissions/submission_klasifikasi_c45.csv` | rev0: submission Kaggle klasifikasi C4.5 (CV AUC 0,9664) |
+| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1: LogReg Elastic Net C=0,1 (CV AUC 0,9823) |
 
 ## Regresi (rating pemain)
 
