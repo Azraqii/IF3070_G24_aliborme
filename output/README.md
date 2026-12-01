@@ -62,3 +62,4 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/regresi_linreg_pred_vs_actual.png` | predicted vs actual (scratch dan sklearn) |
 | `figures/regresi_linreg_residual.png` | residual plot (scratch dan sklearn) |
 | `models/linreg_gd.pkl` | model Linear Regression (gradient descent) |
+| `submissions/submission_regresi_linreg_gd.csv` | submission Kaggle regresi |
