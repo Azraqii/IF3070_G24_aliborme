@@ -65,4 +65,8 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/regresi_linreg_pred_vs_actual.png` | predicted vs actual (scratch dan sklearn) |
 | `figures/regresi_linreg_residual.png` | residual plot (scratch dan sklearn) |
 | `models/linreg_gd.pkl` | model Linear Regression (gradient descent) |
-| `submissions/submission_regresi_linreg_gd.csv` | submission Kaggle regresi |
+| `submissions/submission_regresi_linreg_gd.csv` | rev0: Linear Regression GD global (CV RMSE 1,3359, Kaggle 1,36730) |
+| `submissions/submission_regresi_rev1_linreg_per_posisi.csv` | rev1: Linear Regression per posisi (CV RMSE 0,4480, Kaggle 0,42733) |
+| `submissions/submission_regresi_rev2_per_posisi_reduced_nan.csv` | rev2: rev1 + model tanpa kolom untuk atribut skill kosong (CV RMSE 0,4326, Kaggle 0,41444) |
+| `submissions/submission_regresi_rev3_per_posisi_nan_klausul.csv` | rev3: rev2 + `klausul_pelepasan` kosong (CV RMSE 0,4256, Kaggle 0,41337) |
+| `models/linreg_per_posisi.pkl` | model `SegmentedLinearRegression` rev3, load dengan `SegmentedLinearRegression.load(path)` |
