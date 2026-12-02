@@ -33,9 +33,10 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/klasifikasi_dtl_c45_top3.png`, `figures/klasifikasi_dtl_c45_top5.png` | gambar percabangan tree (top-3 dan top-5) |
 | `figures/klasifikasi_dtl_vs_sklearn.png` | perbandingan C4.5 scratch vs sklearn |
 | `models/dtl_c45.pkl` | model C4.5 |
-| `submissions/submission_klasifikasi_c45.csv` | rev0: submission Kaggle klasifikasi C4.5 (CV AUC 0,9664) |
-| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1: LogReg Elastic Net C=0,1 (CV AUC 0,9823) |
-| `submissions/submission_klasifikasi_rev2_logreg_elasticnet_interaksi.csv` | rev2: rev1 + fitur interaksi pairwise (CV AUC 0,9827) |
+| `submissions/submission_klasifikasi_c45.csv` | rev0: submission Kaggle klasifikasi C4.5 (CV AUC 0,9682, Kaggle 0,97026) |
+| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1: LogReg Elastic Net C=0,1 (CV AUC 0,9823, Kaggle 0,98210) |
+| `submissions/submission_klasifikasi_rev3_bagging_c45_logreg.csv` | rev3: 0,8 Bagging C4.5 + 0,2 LogReg (CV AUC 0,9906, Kaggle 0,98947) |
+| `models/bagged_c45.pkl` | model Bagging C4.5 (60 pohon) |
 
 ## Regresi (rating pemain)
 
