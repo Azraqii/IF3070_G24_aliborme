@@ -30,7 +30,7 @@ POS, KIPER = "posisi_utama=", "kelompok_posisi=Kiper"
 
 class SegmentedLinearRegression(BaseRegressor):
     def __init__(self, solver: str = "normal", pool_sides: bool = True, temperature: float = 1.0,
-                 min_rows: int = 100, max_missing: int = 3):
+                 min_rows: int = 100, max_missing: int = 4):
         self.solver = solver
         self.pool_sides = pool_sides
         self.temperature = temperature
