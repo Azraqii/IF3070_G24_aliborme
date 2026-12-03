@@ -47,24 +47,19 @@ def loss_surface(x, y, intercepts, weights):
 
 
 def render(path, history, x, y, destination):
-    colors = {"bg": "#101924", "panel": "#192633", "text": "#eef4fa",
-              "muted": "#b7c8d6", "accent": "#ffbe67", "grid": "#384957"}
-    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 11,
+    colors = {"bg": "#ffffff", "panel": "#ffffff", "text": "#202020",
+              "muted": "#424242", "accent": "#bb470e", "grid": "#c9c9c9"}
+    with plt.rc_context({"font.family": plt.rcParamsDefault["font.family"],
+                         "font.size": plt.rcParamsDefault["font.size"],
                          "axes.labelcolor": colors["text"], "axes.titlecolor": colors["text"],
                          "xtick.color": colors["muted"], "ytick.color": colors["muted"]}):
         fig, (plane, curve) = plt.subplots(
             1, 2, figsize=(12.8, 7.2), dpi=100, facecolor=colors["bg"],
             gridspec_kw={"width_ratios": [1.4, 1]},
         )
-        fig.subplots_adjust(left=.085, right=.956, bottom=.16, top=.73, wspace=.32)
-        fig.text(.085, .915, "Lintasan training Logistic Regression",
-                 size=28, weight="bold", color=colors["text"])
-        fig.text(.085, .862,
-                 "Satu fitur: peringkat halaman terstandarisasi  |  Log-loss biner  |  Gradient descent",
-                 size=12, color=colors["muted"])
-        status = fig.text(.085, .795, "", size=12, color=colors["accent"], weight="bold")
-        fig.text(.085, .056, "Data training klasifikasi IF3070",
-                 size=10, color=colors["muted"])
+        fig.subplots_adjust(left=.085, right=.956, bottom=.13, top=.82, wspace=.32)
+        fig.suptitle("Lintasan training Logistic Regression", y=.943,
+                     size=22, color=colors["text"])
 
         for ax in (plane, curve):
             ax.set_facecolor(colors["panel"])
@@ -81,13 +76,11 @@ def render(path, history, x, y, destination):
         contours = plane.contour(b_axis, w_axis, z, levels=levels, cmap="viridis", linewidths=1.2)
         plane.clabel(contours, contours.levels[1::3], fmt="%.3f", fontsize=8,
                      colors=colors["muted"])
-        plane.set_title("Kontur log-loss", loc="left", pad=12)
         plane.set(xlabel=r"$\theta_0$  (intercept)", ylabel=r"$\theta_1$  (koefisien)")
         trail, = plane.plot([], [], color=colors["accent"], linewidth=2.5, zorder=4)
         plane.scatter(*path[0], color=colors["text"], s=34, zorder=5)
         current, = plane.plot([], [], "o", color=colors["accent"], markersize=8, zorder=6)
 
-        curve.set_title("Log-loss per iterasi", loc="left", pad=12)
         curve.set(xlabel="Iterasi", ylabel="Log-loss")
         curve.set_xlim(0, len(history) - 1)
         margin = np.ptp(history) * .07
@@ -111,10 +104,6 @@ def render(path, history, x, y, destination):
                 current.set_data([b], [w])
                 progression.set_data(np.arange(stop), history[:stop])
                 loss_dot.set_data([epoch], [history[epoch]])
-                status.set_text(
-                    f"Iterasi {epoch:>3} / {len(history) - 1}    "
-                    f"\u03b8\u2080 {b:+.4f}    \u03b8\u2081 {w:+.4f}    Log-loss {history[epoch]:.6f}"
-                )
                 fig.canvas.draw()
                 rgba = np.asarray(fig.canvas.buffer_rgba())
                 writer.write(cv2.cvtColor(rgba, cv2.COLOR_RGBA2BGR))
