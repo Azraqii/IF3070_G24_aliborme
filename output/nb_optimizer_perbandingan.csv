@@ -1,0 +1,5 @@
+,jumlah percobaan,CV ROC-AUC terbaik,simpangan baku antar seed
+"Grid search (var_smoothing, alpha=0.1)",12,0.9598015030979044,
+"Random search, rata-rata 20 seed",12,0.9585132909391338,0.0025609201340452384
+"Random search, seed 42",30,0.9604520648965884,
+"Random search, rata-rata 20 seed",30,0.9601483317385494,0.00044649299555585997
