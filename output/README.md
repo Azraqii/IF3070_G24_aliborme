@@ -34,9 +34,9 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/klasifikasi_dtl_vs_sklearn.png` | perbandingan C4.5 scratch vs sklearn |
 | `models/dtl_c45.pkl` | model C4.5 |
 | `submissions/submission_klasifikasi_c45.csv` | rev0: submission Kaggle klasifikasi C4.5 (CV AUC 0,9682, Kaggle 0,97026) |
-| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1: LogReg Elastic Net C=0,1 (CV AUC 0,9823, Kaggle 0,98210) |
-| `submissions/submission_klasifikasi_rev3_bagging_c45_logreg.csv` | rev3: 0,8 Bagging C4.5 + 0,2 LogReg (CV AUC 0,9906, Kaggle 0,98947) |
-| `models/bagged_c45.pkl` | model Bagging C4.5 (60 pohon) |
+| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1, **submission final klasifikasi**: LogReg Elastic Net C=0,1 (CV AUC 0,9823, Kaggle 0,98210). Notebook menghasilkan isi yang sama sebagai `submission_klasifikasi_logreg.csv` |
+| `submissions/submission_klasifikasi_rev3_bagging_c45_logreg.csv` | rev3, eksperimen (ensemble, tidak dipilih sebagai final): 0,8 Bagging C4.5 + 0,2 LogReg (CV AUC 0,9906, Kaggle 0,98947) |
+| `models/bagged_c45.pkl` | model Bagging C4.5 (60 pohon), eksperimen rev3 |
 
 **Logistic Regression**
 
@@ -65,7 +65,7 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 
 | File | Isi |
 |---|---|
-| `klasifikasi_model_evaluation.csv`, `figures/klasifikasi_model_evaluation_roc.png` | CV dan `val_set` semua model, termasuk model final rev3 |
+| `klasifikasi_model_evaluation.csv`, `figures/klasifikasi_model_evaluation_roc.png` | CV dan `val_set` semua model, termasuk ensemble rev3 (eksperimen) |
 | `figures/klasifikasi_error_analysis.png` | sebaran peluang dan kesalahan rev3 di `val_set` |
 
 ## Regresi (rating pemain)

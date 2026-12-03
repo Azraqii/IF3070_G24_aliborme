@@ -17,18 +17,20 @@ Model yang dibuat from scratch (cuma pakai NumPy buat perhitungan):
 | Klasifikasi | Naive Bayes | `src/models/naive_bayes.py` |
 | Regresi | Linear Regression (gradient descent, L1, L2, normal equation) | `src/models/linear_regression.py` |
 
-Semua model dibandingkan dengan versi scikit-learn di notebook. Untuk Kaggle, model di atas dirangkai lagi tanpa library tambahan:
+Semua model dibandingkan dengan versi scikit-learn di notebook. Model submission final Kaggle:
 
 | Task | Model submission final | File |
 |---|---|---|
-| Klasifikasi | 0,8 × Bagging 60 pohon C4.5 (`BaggedC45`) + 0,2 × Logistic Regression | `src/models/bagging.py` |
+| Klasifikasi | Logistic Regression Elastic Net tunggal (C=0,1, l1_ratio=0,5) | `src/models/logistic_regression.py` |
 | Regresi | Linear Regression per posisi + model tanpa kolom untuk nilai kosong (`SegmentedLinearRegression`) | `src/models/segmented_regression.py` |
+
+Spesifikasi hanya membolehkan KNN, DTL, Logistic Regression, dan Naive Bayes from scratch **tanpa ensemble** untuk leaderboard. Eksperimen 0,8 × Bagging 60 pohon C4.5 (`src/models/bagging.py`) + 0,2 × Logistic Regression mencapai CV 0,9906 dan public 0,98947, tetapi karena termasuk ensemble, eksperimen itu tidak dipilih sebagai submission final.
 
 ## Hasil Kaggle
 
 | Task | Revisi final | CV 5-fold | Public leaderboard |
 |---|---|---|---|
-| Klasifikasi (ROC-AUC) | rev3, `submission_klasifikasi_rev3_bagging_c45_logreg.csv` | 0,9906 | 0,98947 |
+| Klasifikasi (ROC-AUC) | rev1, `submission_klasifikasi_logreg.csv` (= `submission_klasifikasi_rev1_logreg_elasticnet.csv`) | 0,9823 | 0,98210 |
 | Regresi (RMSE) | rev3, `submission_regresi_rev3_per_posisi_nan_klausul.csv` | 0,4256 | 0,41337 |
 
 Riwayat semua revisi ada di bagian Kaggle Submission kedua notebook dan di `output/README.md`.
