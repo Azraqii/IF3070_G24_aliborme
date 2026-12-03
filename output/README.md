@@ -38,6 +38,36 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `submissions/submission_klasifikasi_rev3_bagging_c45_logreg.csv` | rev3: 0,8 Bagging C4.5 + 0,2 LogReg (CV AUC 0,9906, Kaggle 0,98947) |
 | `models/bagged_c45.pkl` | model Bagging C4.5 (60 pohon) |
 
+**Logistic Regression**
+
+| File | Isi |
+|---|---|
+| `logreg_cv_results.csv`, `logreg_search_log.csv` | hasil CV dan jejak hill climbing 20 konfigurasi |
+| `logreg_holdout_results.csv`, `logreg_vs_sklearn.csv` | evaluasi `val_set` dan perbandingan dengan sklearn |
+| `logreg_fine_tuning_cv.csv`, `logreg_followup*_cv.csv`, `logreg_nested_cv.csv` | eksperimen fine-tuning setelah submission pertama (tidak mengubah model akhir) |
+| `figures/klasifikasi_logreg_cv.png`, `figures/klasifikasi_logreg_loss.png`, `figures/klasifikasi_logreg_confusion_matrix.png` | CV, kurva objective, confusion matrix |
+| `models/logreg.pkl` + `models/logreg_preprocessor.pkl` | model `train_set` dan pipeline-nya |
+| `models/logreg_full_train.pkl` + `models/logreg_full_train_preprocessor.pkl` | model `train.csv` penuh untuk submission |
+| `logreg_logloss_training.mp4` | bonus video lintasan training, dibuat dengan `python -m src.evaluation.logreg_loss_video` |
+| `submissions/submission_klasifikasi_logreg*.csv` (5 file) | submission eksperimen LogReg (baseline, L1, fine-tuned). Yang dipakai di riwayat revisi adalah `rev1` di atas |
+
+**Naive Bayes**
+
+| File | Isi |
+|---|---|
+| `nb_cv_results.csv`, `figures/klasifikasi_nb_vs_sklearn.png` | varian NB dan perbandingan dengan sklearn |
+| `figures/klasifikasi_nb_graf.png` | bonus graf fitur dan kelas |
+| `nb_cost_sensitive.csv`, `nb_cost_sensitive_final.csv`, `figures/klasifikasi_nb_cost_sensitive.png` | bonus cost-sensitive (model awal dan model akhir `var_smoothing=1e-7`) |
+| `nb_optimizer_perbandingan.csv`, `figures/klasifikasi_nb_optimizer.png` | bonus random search vs grid search |
+| `models/naive_bayes.pkl` | model akhir (`var_smoothing=1e-7`, `alpha=0.1`) |
+
+**Evaluasi semua model dan error analysis**
+
+| File | Isi |
+|---|---|
+| `klasifikasi_model_evaluation.csv`, `figures/klasifikasi_model_evaluation_roc.png` | CV dan `val_set` semua model, termasuk model final rev3 |
+| `figures/klasifikasi_error_analysis.png` | sebaran peluang dan kesalahan rev3 di `val_set` |
+
 ## Regresi (rating pemain)
 
 **Data understanding dan preprocessing**
@@ -70,3 +100,4 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `submissions/submission_regresi_rev2_per_posisi_reduced_nan.csv` | rev2: rev1 + model tanpa kolom untuk atribut skill kosong (CV RMSE 0,4326, Kaggle 0,41444) |
 | `submissions/submission_regresi_rev3_per_posisi_nan_klausul.csv` | rev3: rev2 + `klausul_pelepasan` kosong (CV RMSE 0,4256, Kaggle 0,41337) |
 | `models/linreg_per_posisi.pkl` | model `SegmentedLinearRegression` rev3, load dengan `SegmentedLinearRegression.load(path)` |
+| `figures/regresi_error_analysis.png` | residual out-of-fold rev3 dan RMSE per posisi |

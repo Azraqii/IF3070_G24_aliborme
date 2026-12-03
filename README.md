@@ -17,7 +17,21 @@ Model yang dibuat from scratch (cuma pakai NumPy buat perhitungan):
 | Klasifikasi | Naive Bayes | `src/models/naive_bayes.py` |
 | Regresi | Linear Regression (gradient descent, L1, L2, normal equation) | `src/models/linear_regression.py` |
 
-Semua model dibandingkan dengan versi scikit-learn di notebook
+Semua model dibandingkan dengan versi scikit-learn di notebook. Untuk Kaggle, model di atas dirangkai lagi tanpa library tambahan:
+
+| Task | Model submission final | File |
+|---|---|---|
+| Klasifikasi | 0,8 × Bagging 60 pohon C4.5 (`BaggedC45`) + 0,2 × Logistic Regression | `src/models/bagging.py` |
+| Regresi | Linear Regression per posisi + model tanpa kolom untuk nilai kosong (`SegmentedLinearRegression`) | `src/models/segmented_regression.py` |
+
+## Hasil Kaggle
+
+| Task | Revisi final | CV 5-fold | Public leaderboard |
+|---|---|---|---|
+| Klasifikasi (ROC-AUC) | rev3, `submission_klasifikasi_rev3_bagging_c45_logreg.csv` | 0,9906 | 0,98947 |
+| Regresi (RMSE) | rev3, `submission_regresi_rev3_per_posisi_nan_klausul.csv` | 0,4256 | 0,41337 |
+
+Riwayat semua revisi ada di bagian Kaggle Submission kedua notebook dan di `output/README.md`.
 
 ## Struktur repo
 
@@ -83,14 +97,20 @@ Hasil run disimpan ke `output/`:
 
 Seed dikunci di `src/config.py` (`SEED = 42`), jadi hasil run ulang sama dengan submission Kaggle.
 
+Video bonus Logistic Regression (`output/logreg_logloss_training.mp4`) dibuat dengan skrip terpisah dari folder root:
+
+```bash
+python -m src.evaluation.logreg_loss_video
+```
+
 ## Pembagian tugas
 
 | NIM | Nama | Tugas |
 |---|---|---|
-| 18224010 | Gregory William Sutjipto | Naive Bayes, cost-sensitive classification, penyusunan laporan |
-| 18224067 | Bryant Azraqi Mohammad | Setup repository, data understanding dan preprocessing (cleaning sampai PCA), Kaggle submission, notebook final |
+| 18224010 | Gregory William Sutjipto | Naive Bayes (from scratch, save dan load, perbandingan sklearn), bonus cost-sensitive classification, bonus optimasi hyperparameter (random search), laporan, notebook |
+| 18224067 | Bryant Azraqi Mohammad | Setup repository, data understanding dan preprocessing (cleaning sampai PCA), Kaggle submission, notebook final, training dan peningkatan model untuk Kaggle (Bagging C4.5 dan Linear Regression per posisi) |
 | 18224068 | Tiffany Viriya Chu | Linear Regression (gradient descent, L1, L2, normal equation, perbandingan sklearn), folder output, README |
-| 18224092 | Zahrah Nur Azizah | Logistic Regression (L1, L2, Elastic Net), form penggunaan Generative AI |
+| 18224092 | Zahrah Nur Azizah | Logistic Regression (L1, L2, Elastic Net), form penggunaan Generative AI, training dan peningkatan model untuk Kaggle klasifikasi, bonus video Logistic Regression, laporan |
 | 18224117 | Stephanie Mae | Decision Tree Learning C4.5, release |
 
 ## Catatan
