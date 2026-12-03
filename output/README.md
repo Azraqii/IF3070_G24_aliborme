@@ -33,7 +33,10 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/klasifikasi_dtl_c45_top3.png`, `figures/klasifikasi_dtl_c45_top5.png` | gambar percabangan tree (top-3 dan top-5) |
 | `figures/klasifikasi_dtl_vs_sklearn.png` | perbandingan C4.5 scratch vs sklearn |
 | `models/dtl_c45.pkl` | model C4.5 |
-| `submissions/submission_klasifikasi_c45.csv` | submission Kaggle klasifikasi |
+| `submissions/submission_klasifikasi_c45.csv` | rev0: submission Kaggle klasifikasi C4.5 (CV AUC 0,9682, Kaggle 0,97026) |
+| `submissions/submission_klasifikasi_rev1_logreg_elasticnet.csv` | rev1: LogReg Elastic Net C=0,1 (CV AUC 0,9823, Kaggle 0,98210) |
+| `submissions/submission_klasifikasi_rev3_bagging_c45_logreg.csv` | rev3: 0,8 Bagging C4.5 + 0,2 LogReg (CV AUC 0,9906, Kaggle 0,98947) |
+| `models/bagged_c45.pkl` | model Bagging C4.5 (60 pohon) |
 
 ## Regresi (rating pemain)
 
@@ -62,4 +65,8 @@ Semua file di folder ini dihasilkan otomatis waktu notebook dijalankan (Run All)
 | `figures/regresi_linreg_pred_vs_actual.png` | predicted vs actual (scratch dan sklearn) |
 | `figures/regresi_linreg_residual.png` | residual plot (scratch dan sklearn) |
 | `models/linreg_gd.pkl` | model Linear Regression (gradient descent) |
-| `submissions/submission_regresi_linreg_gd.csv` | submission Kaggle regresi |
+| `submissions/submission_regresi_linreg_gd.csv` | rev0: Linear Regression GD global (CV RMSE 1,3359, Kaggle 1,36730) |
+| `submissions/submission_regresi_rev1_linreg_per_posisi.csv` | rev1: Linear Regression per posisi (CV RMSE 0,4480, Kaggle 0,42733) |
+| `submissions/submission_regresi_rev2_per_posisi_reduced_nan.csv` | rev2: rev1 + model tanpa kolom untuk atribut skill kosong (CV RMSE 0,4326, Kaggle 0,41444) |
+| `submissions/submission_regresi_rev3_per_posisi_nan_klausul.csv` | rev3: rev2 + `klausul_pelepasan` kosong (CV RMSE 0,4256, Kaggle 0,41337) |
+| `models/linreg_per_posisi.pkl` | model `SegmentedLinearRegression` rev3, load dengan `SegmentedLinearRegression.load(path)` |

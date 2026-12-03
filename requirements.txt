@@ -6,6 +6,7 @@ scipy>=1.11
 pandas>=2.1
 matplotlib>=3.8
 seaborn>=0.13
+opencv-python>=4.8      # cuma untuk render video bonus LogReg (src/evaluation/logreg_loss_video.py)
 
 # Pembanding (TIDAK boleh dipakai di dalam src/models/*_scratch)
 scikit-learn>=1.4
